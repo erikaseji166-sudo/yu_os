@@ -4,5 +4,30 @@
     "type": "file",
     "source": "/usr/share/yu-os/logo.txt",
     "color": { "1": "38;2;254;61;187" }
-  }
+  },
+  "display": {
+    "color": { "keys": "38;2;254;61;187", "title": "38;2;254;61;187" }
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "shell",
+    "display",
+    "de",
+    "wm",
+    "terminal",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "localip",
+    "break",
+    "colors"
+  ]
 }

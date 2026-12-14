@@ -1,0 +1,5 @@
+root:x:0:root
+wheel:x:998:yu
+nopasswdlogin:x:966:
+autologin:x:967:yu
+yu:x:1000:

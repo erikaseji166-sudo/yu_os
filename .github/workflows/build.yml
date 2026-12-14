@@ -11,7 +11,7 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Configure and Compile Custom Arch Linux ISO
+      - name: Configure and Compile Yu-OS ISO
         run: |
           # 1. Update keys and bypass container sandboxing privilege limits
           echo 'DisableSandbox' >> /etc/pacman.conf
@@ -73,6 +73,13 @@ jobs:
           echo 'INITRD /arch/boot/x86_64/initramfs-linux.img' >> syslinux/syslinux.cfg
           echo 'APPEND archisobasedir=arch archisolabel=YU_OS systemd.debug-shell=1' >> syslinux/syslinux.cfg
           
+          # 6b. Turn on networking, the login screen, and the pacman keyring for the live system
+          mkdir -p airootfs/etc/systemd/system/multi-user.target.wants
+          ln -sf /usr/lib/systemd/system/NetworkManager.service airootfs/etc/systemd/system/multi-user.target.wants/NetworkManager.service
+          ln -sf /etc/systemd/system/yu-pacman-init.service airootfs/etc/systemd/system/multi-user.target.wants/yu-pacman-init.service
+          ln -sf /usr/lib/systemd/system/lightdm.service airootfs/etc/systemd/system/display-manager.service
+          ln -sf /usr/lib/systemd/system/graphical.target airootfs/etc/systemd/system/default.target
+
           # 7. Apply profile permission settings and compile the ISO file!
           chmod +x ./profiledef.sh
           mkarchiso -v -w /tmp/archiso-work -o ./output .

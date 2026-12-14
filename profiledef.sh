@@ -10,4 +10,9 @@ buildmodes=('iso')
 bootmodes=('bios.syslinux' 'uefi.grub')
 arch="x86_64"
 pacman_conf="pacman.conf"
-file_permissions=(["/etc/shadow"]="0:0:400")
+file_permissions=(
+  ["/etc/shadow"]="0:0:400"
+  ["/etc/gshadow"]="0:0:400"
+  ["/etc/sudoers.d/g_wheel"]="0:0:440"
+  ["/home/yu"]="1000:1000:750"
+)

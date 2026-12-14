@@ -15,3 +15,13 @@ xfce4
 xorg-server
 xorg-xinit
 virtualbox-guest-utils
+archlinux-keyring
+lightdm
+lightdm-gtk-greeter
+firefox
+ttf-dejavu
+network-manager-applet
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol

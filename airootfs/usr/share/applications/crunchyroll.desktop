@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Crunchyroll
+Comment=Watch anime on the official Crunchyroll website
+Exec=firefox https://www.crunchyroll.com
+Icon=video-x-generic
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Network;
