@@ -1,0 +1,8 @@
+NAME="Yu-OS"
+PRETTY_NAME="Yu-OS"
+ID=yuos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;254;61;187"
+HOME_URL="https://github.com/erikaseji166-sudo/yu-OS"
+LOGO=yu-os

@@ -1,0 +1,17 @@
+linux
+linux-firmware
+base
+networkmanager
+sudo
+nano
+fastfetch
+grub
+syslinux
+efibootmgr
+memtest86+
+mkinitcpio
+mkinitcpio-archiso
+xfce4
+xorg-server
+xorg-xinit
+virtualbox-guest-utils
