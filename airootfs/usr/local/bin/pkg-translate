@@ -1,0 +1,57 @@
+#!/bin/bash
+
+CALLER=$(basename "$0")
+ACTION="$1"
+shift
+
+# Clean up Windows winget IDs (e.g., VideoLAN.VLC -> vlc)
+clean_pkgs=()
+for pkg in "$@"; do
+    if [[ "$CALLER" == "winget" && "$pkg" == *.* && "$pkg" != -* ]]; then
+        short_pkg="${pkg##*.}"
+        clean_pkgs+=("${short_pkg,,}")
+    else
+        clean_pkgs+=("$pkg")
+    fi
+done
+
+case "$ACTION" in
+    install|add)
+        echo "[Yu-OS Translate ($CALLER -> pacman): sudo pacman -S ${clean_pkgs[*]}]"
+        exec pacman -S "${clean_pkgs[@]}"
+        ;;
+    update|refresh)
+        echo "[Yu-OS Translate ($CALLER -> pacman): sudo pacman -Sy]"
+        exec pacman -Sy
+        ;;
+    upgrade|full-upgrade|dist-upgrade)
+        echo "[Yu-OS Translate ($CALLER -> pacman): sudo pacman -Syu ${clean_pkgs[*]}]"
+        exec pacman -Syu "${clean_pkgs[@]}"
+        ;;
+    remove|uninstall|purge|erase)
+        echo "[Yu-OS Translate ($CALLER -> pacman): sudo pacman -Rns ${clean_pkgs[*]}]"
+        exec pacman -Rns "${clean_pkgs[@]}"
+        ;;
+    search|find)
+        echo "[Yu-OS Translate ($CALLER -> pacman): pacman -Ss ${clean_pkgs[*]}]"
+        exec pacman -Ss "${clean_pkgs[@]}"
+        ;;
+    autoremove|clean)
+        echo "[Yu-OS Translate ($CALLER -> pacman): Removing orphaned packages...]"
+        orphans=$(pacman -Qdtq)
+        if [ -n "$orphans" ]; then
+            exec pacman -Rns $orphans
+        else
+            echo "No orphaned packages to remove."
+        fi
+        ;;
+    *)
+        echo "Yu-OS Package Translator ($CALLER -> pacman):"
+        echo "  sudo $CALLER install <pkg>  -> sudo pacman -S <pkg>"
+        echo "  sudo $CALLER update         -> sudo pacman -Sy"
+        echo "  sudo $CALLER upgrade        -> sudo pacman -Syu"
+        echo "  sudo $CALLER remove <pkg>   -> sudo pacman -Rns <pkg>"
+        echo "  $CALLER search <pkg>        -> pacman -Ss <pkg>"
+        exit 1
+        ;;
+esac
